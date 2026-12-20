@@ -1,50 +1,347 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>私の趣味のホームページ</title>
+  <meta name="description" content="趣味や日常、バイク、キャンプ、DIYなどの記録。">
+  <title>MY PRIVATE SPACE</title>
+
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: sans-serif;
-      max-width: 700px;
-      margin: 40px auto;
-      padding: 0 20px;
-      line-height: 1.6;
-      background-color: #f4f7f6;
-      color: #333;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      background: #101010;
+      color: #eee;
+      line-height: 1.8;
     }
-    .card {
-      background: white;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    h1 {
-      color: #2c7a7b;
-      border-bottom: 2px solid #2c7a7b;
-      padding-bottom: 10px;
+
+    /* ヘッダー */
+    header {
+      height: 75px;
+      padding: 0 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #292929;
     }
-    h2 {
-      color: #2d3748;
+
+    .logo {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #aaa;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    /* メインビジュアル */
+    .hero {
+      min-height: 520px;
+      padding: 130px 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.2)),
+        linear-gradient(0deg, #101010, transparent 35%),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600")
+        center/cover;
+    }
+
+    .hero-sub {
+      color: #aaa;
+      font-size: 12px;
+      letter-spacing: 5px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 76px);
+      line-height: 1.2;
+      letter-spacing: 3px;
+      font-weight: 300;
+    }
+
+    .hero p {
+      color: #ccc;
       margin-top: 25px;
+      font-size: 14px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      width: fit-content;
+      margin-top: 35px;
+      padding: 12px 30px;
+      border: 1px solid #aaa;
+      font-size: 11px;
+      letter-spacing: 2px;
+      transition: .3s;
+    }
+
+    .hero-button:hover {
+      background: white;
+      color: black;
+    }
+
+    /* 共通セクション */
+    section {
+      padding: 90px 10%;
+    }
+
+    .section-label {
+      color: #888;
+      font-size: 11px;
+      letter-spacing: 4px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      font-weight: 400;
+      margin: 10px 0 35px;
+      letter-spacing: 2px;
+    }
+
+    /* ABOUT */
+    .about {
+      border-bottom: 1px solid #292929;
+    }
+
+    .about p {
+      max-width: 650px;
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    /* カテゴリー */
+    .contents {
+      background: #151515;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .item {
+      background: #202020;
+      border: 1px solid #303030;
+      transition: .3s;
+    }
+
+    .item:hover {
+      transform: translateY(-5px);
+      border-color: #888;
+    }
+
+    .item-image {
+      height: 170px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .item-text {
+      padding: 20px;
+    }
+
+    .item-text h3 {
+      font-size: 17px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .item-text p {
+      color: #888;
+      font-size: 12px;
+    }
+
+    /* RECENT */
+    .recent {
+      border-bottom: 1px solid #292929;
+    }
+
+    .recent-item {
+      padding: 20px 0;
+      border-bottom: 1px solid #292929;
+      display: flex;
+      gap: 30px;
+      color: #bbb;
+      font-size: 13px;
+    }
+
+    .recent-item span {
+      color: #777;
+    }
+
+    /* フッター */
+    footer {
+      padding: 40px 10%;
+      text-align: center;
+      color: #666;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    /* スマホ対応 */
+    @media (max-width: 700px) {
+      header {
+        padding: 0 5%;
+      }
+
+      nav {
+        gap: 12px;
+        font-size: 10px;
+      }
+
+      .hero {
+        min-height: 450px;
+        padding: 80px 7%;
+      }
+
+      section {
+        padding: 65px 7%;
+      }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .item-image {
+        height: 200px;
+      }
     }
   </style>
 </head>
+
 <body>
-  <div class="card">
-    <h1>ようこそ！私の趣味の部屋へ</h1>
-    <p>ここは私の好きなことや趣味についてまとめるホームページです。</p>
 
-    <h2>好きなこと・趣味</h2>
-    <ul>
-      <li>趣味その1（ここを書き換えてみてください）</li>
-      <li>趣味その2</li>
-      <li>趣味その3</li>
-    </ul>
+  <header>
+    <div class="logo">MY SPACE.</div>
 
-    <h2>最近のマイブーム</h2>
-    <p>ここに最近の出来事やハマっていることを書きます。</p>
-  </div>
+    <nav>
+      <a href="#about">ABOUT</a>
+      <a href="#contents">CONTENTS</a>
+      <a href="#recent">RECORD</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="hero">
+      <div class="hero-sub">WELCOME TO MY WEBSITE</div>
+
+      <h1>
+        MY PRIVATE<br>
+        SPACE.
+      </h1>
+
+      <p>
+        好きなことを、好きなように。<br>
+        趣味と日常の記録。
+      </p>
+
+      <a href="#contents" class="hero-button">
+        EXPLORE MORE →
+      </a>
+    </div>
+
+    <section class="about" id="about">
+      <div class="section-label">01 / ABOUT</div>
+      <h2 class="section-title">ABOUT ME</h2>
+
+      <p>
+        ようこそ、MY PRIVATE SPACEへ。<br><br>
+        ここは自分の趣味や好きなことを自由に記録していく場所です。
+        バイク、キャンプ、DIY、ものづくりなど、
+        日々の楽しみを気ままに紹介していきます。
+      </p>
+    </section>
+
+    <section class="contents" id="contents">
+      <div class="section-label">02 / CONTENTS</div>
+      <h2 class="section-title">MY HOBBIES</h2>
+
+      <div class="card-grid">
+
+        <a href="#" class="item">
+          <div class="item-image"
+            style="background-image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800')">
+          </div>
+          <div class="item-text">
+            <h3>MOTORCYCLE</h3>
+            <p>バイクとツーリングの記録。</p>
+          </div>
+        </a>
+
+        <a href="#" class="item">
+          <div class="item-image"
+            style="background-image:url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=800')">
+          </div>
+          <div class="item-text">
+            <h3>CAMPING</h3>
+            <p>キャンプとアウトドアの記録。</p>
+          </div>
+        </a>
+
+        <a href="#" class="item">
+          <div class="item-image"
+            style="background-image:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800')">
+          </div>
+          <div class="item-text">
+            <h3>DIY & MAKING</h3>
+            <p>DIYや電子工作、ものづくり。</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <section class="recent" id="recent">
+      <div class="section-label">03 / RECORD</div>
+      <h2 class="section-title">RECENT ACTIVITY</h2>
+
+      <div class="recent-item">
+        <span>2026.12.20</span>
+        <div>ホームページ制作開始。</div>
+      </div>
+
+      <div class="recent-item">
+        <span>COMING SOON</span>
+        <div>これからの活動を記録していきます。</div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 MY PRIVATE SPACE. ALL RIGHTS RESERVED.
+  </footer>
+
 </body>
 </html>
