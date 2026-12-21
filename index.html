@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="趣味や日常、バイク、キャンプ、DIYなどの記録。">
-  <title>MY PRIVATE SPACE</title>
+  <title>ただの遊び場</title>
 
   <style>
     * {
@@ -235,13 +235,34 @@
         height: 200px;
       }
     }
+
+      .youtube-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #181818;
+    }
+
+    .play-button {
+      color: white;
+      background: #ff0033;
+      width: 90px;
+      height: 65px;
+      border-radius: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 35px;
+      padding-left: 5px;
+    }
+
   </style>
 </head>
 
 <body>
 
   <header>
-    <div class="logo">MY SPACE.</div>
+    <div class="logo">MIYOTA BASE.</div>
 
     <nav>
       <a href="#about">ABOUT</a>
@@ -256,13 +277,13 @@
       <div class="hero-sub">WELCOME TO MY WEBSITE</div>
 
       <h1>
-        MY PRIVATE<br>
-        SPACE.
+        ただの<br>
+        遊び場
       </h1>
 
       <p>
-        好きなことを、好きなように。<br>
-        趣味と日常の記録。
+        ただ遊んでるだけなので<br>
+        気にしないでください。
       </p>
 
       <a href="#contents" class="hero-button">
@@ -275,10 +296,10 @@
       <h2 class="section-title">ABOUT ME</h2>
 
       <p>
-        ようこそ、MY PRIVATE SPACEへ。<br><br>
-        ここは自分の趣味や好きなことを自由に記録していく場所です。
-        バイク、キャンプ、DIY、ものづくりなど、
-        日々の楽しみを気ままに紹介していきます。
+        ミヨタの好きなものを公開するためのホームページです。<br><br>
+        YouTubeで動画投稿してます<br>
+        動画以外の好きなことを発信するために、SNSはやりたくなかったのでホームページ作ってみました<br>
+        ホームページってなんかいいよね<br>
       </p>
     </section>
 
@@ -288,23 +309,28 @@
 
       <div class="card-grid">
 
-        <a href="#" class="item">
-          <div class="item-image"
-            style="background-image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=800')">
+        <a href="https://www.youtube.com/@asonderudake"
+          class="item"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <div class="item-image youtube-image">
+            <div class="play-button">▶</div>
           </div>
+
           <div class="item-text">
-            <h3>MOTORCYCLE</h3>
-            <p>バイクとツーリングの記録。</p>
+            <h3>YOUTUBE</h3>
+            <p>バイクとかその他いろいろ</p>
           </div>
         </a>
 
-        <a href="#" class="item">
+        <a href="gallery.html" class="item">
           <div class="item-image"
             style="background-image:url('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=800')">
           </div>
           <div class="item-text">
-            <h3>CAMPING</h3>
-            <p>キャンプとアウトドアの記録。</p>
+            <h3>GALLERY</h3>
+            <p>撮った写真とか作った合成画像とか</p>
           </div>
         </a>
 
@@ -340,7 +366,7 @@
   </main>
 
   <footer>
-    © 2026 MY PRIVATE SPACE. ALL RIGHTS RESERVED.
+    © 2026 MIYOTA BASE. ALL RIGHTS RESERVED.
   </footer>
 
 </body>

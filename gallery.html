@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GALLERY | MY SPACE</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #101010;
+      color: #eee;
+      font-family: sans-serif;
+    }
+
+    header {
+      padding: 25px 8%;
+      border-bottom: 1px solid #292929;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    header a:hover {
+      color: white;
+    }
+
+    .main {
+      padding: 70px 8%;
+    }
+
+    .sub-title {
+      color: #888;
+      font-size: 11px;
+      letter-spacing: 4px;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      margin: 10px 0;
+    }
+
+    .description {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 40px;
+    }
+
+    /* 写真一覧 */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      transition: 0.3s;
+      border-radius: 4px;
+    }
+
+    .gallery img:hover {
+      opacity: 0.75;
+      transform: scale(1.02);
+    }
+
+    /* 拡大表示 */
+    .viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.95);
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      padding: 30px;
+    }
+
+    .viewer img {
+      max-width: 90%;
+      max-height: 85vh;
+      object-fit: contain;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 35px;
+      color: white;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #666;
+      font-size: 11px;
+    }
+
+    @media (max-width: 700px) {
+      .main {
+        padding: 50px 5%;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .gallery img {
+        height: 160px;
+      }
+    }
+
+    .viewer-content {
+    position: relative;
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+    }
+
+    .photo-info {
+    margin-top: 20px;
+    text-align: left;
+    }
+
+    .photo-info h2 {
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    }
+
+    .photo-info p {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
+    }
+
+    .photo-info #photoDate {
+    font-size: 11px;
+    color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <strong>MIYOTA BASE.</strong>
+    <a href="index.html">← BACK TO HOME</a>
+  </header>
+
+  <main class="main">
+
+    <div class="sub-title">PHOTO COLLECTION</div>
+    <h1>GALLERY</h1>
+    <p class="description">
+      日々の思い出やお気に入りの写真。
+    </p>
+
+    <div class="gallery">
+
+      <img
+        src="images/nobeyama.png"
+        alt="湖畔のキャンプ場"
+        data-title="野辺山高原にて"
+        data-date="2026.11.23"
+        data-description="山梨からの帰り道、野辺山高原の農道で撮った写真　にカリセンを添えたもの">
+      <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=1000" alt="キャンプ">
+      <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1000" alt="バイク">
+      <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1000" alt="自然">
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000" alt="湖">
+      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1000" alt="海">
+
+    </div>
+
+  </main>
+
+  <div class="viewer" id="viewer" onclick="closeImage()">
+    <div class="viewer-content" onclick="event.stopPropagation()">
+
+        <span class="close" onclick="closeImage()">×</span>
+
+        <img id="largeImage" src="" alt="拡大写真">
+
+        <div class="photo-info">
+            <h2 id="photoTitle"></h2>
+            <p id="photoDate"></p>
+            <p id="photoDescription"></p>
+        </div>
+
+        </div>
+    </div>
+
+  <footer>
+    © 2026 MIYOTA BASE.
+  </footer>
+
+    <script>
+    const images = document.querySelectorAll(".gallery img");
+
+    images.forEach(function(image) {
+        image.onclick = function() {
+
+        document.getElementById("largeImage").src = this.src;
+
+        document.getElementById("photoTitle").textContent = this.dataset.title;
+        document.getElementById("photoDate").textContent = this.dataset.date;
+        document.getElementById("photoDescription").textContent = this.dataset.description;
+
+        document.getElementById("viewer").style.display = "flex";
+        };
+    });
+
+    function closeImage() {
+        document.getElementById("viewer").style.display = "none";
+    }
+    </script>
+
+</body>
+</html>
