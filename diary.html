@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIARY | MIYOTA BASE.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0700;
+  --fg: #ffa629;
+  --dim: #c07a1c;
+  --line: #6b430f;
+  --glow: 0 0 6px rgba(255, 150, 20, .55);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #1a1000 0%, var(--bg) 70%, #000 100%) fixed;
+  color: var(--fg);
+  font-family: "VT323", "DotGothic16", monospace;
+  font-size: 20px;
+  line-height: 1.6;
+  text-shadow: var(--glow);
+}
+
+/* 走査線と画面の縁の暗がり */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .28) 2px 4px),
+    radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, .65) 100%);
+  z-index: 10;
+}
+
+a { color: inherit; text-decoration: none; }
+
+a:hover, a:focus-visible {
+  background: var(--fg);
+  color: var(--bg);
+  text-shadow: none;
+  outline: none;
+}
+
+.screen {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding-bottom: 8px;
+  border-bottom: 4px double var(--line);
+}
+
+nav { display: flex; gap: 16px; }
+
+h1 {
+  margin: 28px 0 0;
+  font-size: clamp(56px, 14vw, 104px);
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: 6px;
+}
+
+p { margin: 0; }
+.dim { color: var(--dim); }
+.boot { margin: 16px 0 32px; }
+.command { margin: 0 0 12px; }
+
+/* 記事一覧 */
+.entry {
+  display: grid;
+  grid-template-columns: 4em 7em 1fr;
+  column-gap: 16px;
+  padding: 14px 8px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.entry h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.entry .excerpt, .entry img { grid-column: 3; }
+.entry .excerpt { color: var(--dim); font-size: 17px; }
+
+.entry:hover *, .entry:focus-visible * { color: var(--bg); }
+
+img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  filter: grayscale(1) sepia(1) saturate(4) hue-rotate(-12deg) brightness(.85);
+}
+
+/* 個別記事 */
+.article h2 {
+  margin: 8px 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--line);
+  font-size: 28px;
+  font-weight: normal;
+}
+
+.body { margin-top: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.back { display: inline-block; margin-top: 36px; }
+
+.prompt { margin-top: 36px; }
+
+.cursor {
+  display: inline-block;
+  width: .55em;
+  height: 1em;
+  margin-left: 6px;
+  vertical-align: text-bottom;
+  background: var(--fg);
+  box-shadow: var(--glow);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .entry { grid-template-columns: 4em 1fr; }
+  .entry h2, .entry .excerpt, .entry img { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="screen">
+
+  <header>
+    <a href="index.html">MIYOTA BASE.</a>
+    <nav>
+      <a href="index.html">[HOME]</a>
+      <a href="likes.html">[LIKES]</a>
+    </nav>
+  </header>
+
+  <main id="main"></main>
+
+</div>
+
+<script>
+// ========================================
+// 日記データ
+// ========================================
+const diaryItems = [
+  {
+    id: "diary-001",
+    date: "2026-12-22",
+    title: "DIARYを追加した",
+    description: "MIYOTA BASE.に日記のページを作ってみた。",
+    content: "日記のページを追加してみた。\n\nこのページだけ昔のパソコンのターミナル風のデザイン。\n\nかっこいいでしょ。読みにくいかもだけど。",
+    image: ""
+  },
+];
+
+// ========================================
+// 表示処理
+// ========================================
+const main = document.getElementById("main");
+const articleId = new URLSearchParams(location.search).get("id");
+
+// 要素を作って追加する（文字は textContent なので安全）
+function add(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (className) el.className = className;
+  parent.appendChild(el);
+  return el;
+}
+
+function addImage(parent, item) {
+  if (!item.image) return;
+  const img = add(parent, "img");
+  img.src = item.image;
+  img.alt = item.title;
+}
+
+// 新しい順に並べる。番号は一番古い記事が001
+const sorted = [...diaryItems].sort((a, b) => b.date.localeCompare(a.date));
+const numberOf = index => "#" + String(sorted.length - index).padStart(3, "0");
+const formatDate = date => date.replaceAll("-", ".");
+
+if (articleId) {
+  const index = sorted.findIndex(item => item.id === articleId);
+  const item = sorted[index];
+  const article = add(main, "article", "", "article");
+  article.style.marginTop = "28px";
+
+  if (item) {
+    document.title = item.title + " | MIYOTA BASE.";
+    add(article, "p", "C:\\MIYOTA\\DIARY> TYPE " + numberOf(index).slice(1) + ".TXT", "command dim");
+    add(article, "p", "RECORD " + numberOf(index) + " / " + formatDate(item.date), "dim");
+    add(article, "h2", item.title);
+    addImage(article, item);
+    add(article, "div", item.content, "body");
+    add(article, "p", "-- END OF FILE --", "dim").style.marginTop = "28px";
+  } else {
+    add(article, "p", "ERROR: FILE NOT FOUND");
+    add(article, "p", "記事が見つかりませんでした。", "dim");
+  }
+
+  add(article, "a", "[← BACK TO DIARY]", "back").href = "diary.html";
+
+} else {
+  add(main, "h1", "DIARY.");
+  add(main, "p", "日々のことや、思いついたことをテキトーに。", "dim");
+
+  const boot = add(main, "div", "", "boot");
+  add(boot, "p", "MB-OS VER 1.0 ... SYSTEM ONLINE");
+  add(boot, "p", "MODE: PERSONAL ARCHIVE / STATUS: RECORDING...");
+
+  add(main, "p", "C:\\MIYOTA\\DIARY> DIR", "command");
+
+  sorted.forEach((item, index) => {
+    const entry = add(main, "a", "", "entry");
+    entry.href = "diary.html?id=" + encodeURIComponent(item.id);
+    add(entry, "span", numberOf(index), "dim");
+    add(entry, "span", formatDate(item.date), "dim");
+    add(entry, "h2", item.title);
+    add(entry, "p", item.description, "excerpt");
+    addImage(entry, item);
+  });
+
+  add(main, "p", sorted.length ? sorted.length + " FILE(S) FOUND" : "まだ記事はありません。", "dim")
+    .style.marginTop = "14px";
+}
+</script>
+
+</body>
+</html>

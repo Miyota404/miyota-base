@@ -144,8 +144,8 @@
 
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
     }
 
     .item {
@@ -208,7 +208,7 @@
     }
 
     /* スマホ対応 */
-    @media (max-width: 700px) {
+    @media (max-width: 768px) {
       header {
         padding: 0 5%;
       }
@@ -228,7 +228,7 @@
       }
 
       .card-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .item-image {
@@ -336,18 +336,18 @@
 
         <a href="gallery.html" class="item">
           <div class="item-image"
-            style="background-image:url('https://images.unsplash.com/photo-1696564359614-ccbdca07c2d9?w=800')">
+            style="background-image:url('https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?q=800')">
           </div>
           <div class="item-text">
             <h3>GALLERY</h3>
-            <p>撮った写真とか作った合成画像とか</p>
+            <p>撮った写真とか</p>
           </div>
         </a>
 
         <!-- DIARY -->
         <a href="diary.html" class="item">
           <div class="item-image"
-            style="background-image:url('images/diary.jpg')">
+            style="background-image:url('https://images.unsplash.com/photo-1462642109801-4ac2971a3a51?qw=800')">
           </div>
           <div class="item-text">
             <h3>DIARY</h3>
