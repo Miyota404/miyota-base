@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GALLERY | MY SPACE</title>
+  <title>GALLERY | MIYOTA BASE.</title>
 
   <style>
     * {
@@ -177,21 +177,7 @@
       日々の思い出やお気に入りの写真。
     </p>
 
-    <div class="gallery">
-
-      <img
-        src="images/nobeyama.png"
-        alt="湖畔のキャンプ場"
-        data-title="野辺山高原にて"
-        data-date="2026.11.23"
-        data-description="山梨からの帰り道、野辺山高原の農道で撮った写真　にカリセンを添えたもの">
-      <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=1000" alt="キャンプ">
-      <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1000" alt="バイク">
-      <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1000" alt="自然">
-      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000" alt="湖">
-      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1000" alt="海">
-
-    </div>
+    <div class="gallery"></div>
 
   </main>
 
@@ -215,26 +201,39 @@
     © 2026 MIYOTA BASE.
   </footer>
 
-    <script>
-    const images = document.querySelectorAll(".gallery img");
+  <script src="photos.js"></script>
 
-    images.forEach(function(image) {
-        image.onclick = function() {
+  <script>
+  const gallery = document.querySelector(".gallery");
 
-        document.getElementById("largeImage").src = this.src;
+  // ① 先に写真を並べる
+  photos.forEach(function(photo) {
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.alt;
+      img.dataset.title = photo.title;
+      img.dataset.date = photo.date;
+      img.dataset.description = photo.description;
+      gallery.appendChild(img);
+  });
 
-        document.getElementById("photoTitle").textContent = this.dataset.title;
-        document.getElementById("photoDate").textContent = this.dataset.date;
-        document.getElementById("photoDescription").textContent = this.dataset.description;
+  // ② そのあとで、クリックしたら拡大するように設定する
+  const images = document.querySelectorAll(".gallery img");
 
-        document.getElementById("viewer").style.display = "flex";
-        };
-    });
+  images.forEach(function(image) {
+      image.onclick = function() {
+          document.getElementById("largeImage").src = this.src;
+          document.getElementById("photoTitle").textContent = this.dataset.title;
+          document.getElementById("photoDate").textContent = this.dataset.date;
+          document.getElementById("photoDescription").textContent = this.dataset.description;
+          document.getElementById("viewer").style.display = "flex";
+      };
+  });
 
-    function closeImage() {
-        document.getElementById("viewer").style.display = "none";
-    }
-    </script>
+  function closeImage() {
+      document.getElementById("viewer").style.display = "none";
+  }
+  </script>
 
 </body>
 </html>

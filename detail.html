@@ -82,20 +82,6 @@ h1 {
   letter-spacing: 1px;
 }
 
-.hero-image {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #222;
-  background-position: center;
-  background-size: cover;
-  margin-bottom: 55px;
-}
-
-.content {
-  max-width: 780px;
-  margin: 0 auto;
-}
-
 .section {
   margin-bottom: 55px;
 }
@@ -175,25 +161,28 @@ footer {
   letter-spacing: 2px;
 }
 
-@media (max-width: 600px) {
-  header {
-    padding: 0 20px;
-  }
+.book {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 50px;
+  align-items: start;
+}
 
-  nav a {
-    margin-left: 15px;
-  }
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 
-  main {
-    padding: 40px 20px 70px;
-  }
-
-  .info-list {
+@media (max-width: 700px) {
+  .book {
     grid-template-columns: 1fr;
+    gap: 30px;
   }
 
-  .hero-image {
-    aspect-ratio: 4 / 3;
+  .cover {
+    max-width: 240px;
+    margin: 0 auto;
   }
 }
 </style>
@@ -217,41 +206,9 @@ footer {
   © MIYOTA BASE.
 </footer>
 
+<script src="items.js"></script>
+
 <script>
-// ========================================
-// 作品データ
-// ここに好きな作品を追加していく
-// ========================================
-
-
-const items = [
-
-  {
-    id: "kino-no-tabi",
-    title: "キノの旅",
-    category: "BOOK",
-    image: "images/kino.jpeg",
-
-    info: [
-      { label: "AUTHOR", value: "時雨沢 恵一" },
-      { label: "ILLUSTRATOR", value: "黒星 紅白" },
-      { label: "PUBLISHER", value: "KADOKAWA" },
-      { label: "GENRE", value: "ライトノベル" }
-    ],
-
-    description:
-      "旅人キノと、言葉を話す二輪車エルメスが、いろんな国を巡る物語。\n\n国ごとに異なる文化や価値観、そこで暮らす人々との出会いを通して、少し不思議で、ときには考えさせられるエピソードが描かれる。\n\n高校に図書室に置いてあった本。\n俺が浪人したのはこれのせいといっても過言ではない。\nそしてバイクに憧れたきっかけになった本でもある。",
-
-    links: [
-      {
-        label: "OFFICIAL SITE",
-        url: "https://www.kadokawa.co.jp/product/312134000000/"
-      }
-    ]
-  }
-
-];
-
 
 // ========================================
 // 詳細ページの表示処理
@@ -306,39 +263,39 @@ if (!item) {
     `;
   }).join("");
 
+  const coverSrc = item.cover || item.image;
+
   detail.innerHTML = `
     <a href="likes.html" class="back">← BACK TO LIKES</a>
 
-    <div class="category">${escapeHTML(item.category || "")}</div>
-    <h1>${escapeHTML(item.title)}</h1>
+    <div class="book">
+      ${coverSrc ? `<img class="cover" src="${escapeHTML(coverSrc)}" alt="${escapeHTML(item.title)}">` : ""}
 
-    <div class="hero-image"
-      style="background-image: url('${escapeHTML(item.image || "")}')">
-    </div>
+      <div class="book-body">
+        <div class="category">${escapeHTML(item.category || "")}</div>
+        <h1>${escapeHTML(item.title)}</h1>
 
-    <div class="content">
+        ${infoHTML ? `
+          <section class="section">
+            <h2 class="section-title">INFORMATION</h2>
+            <div class="info-list">${infoHTML}</div>
+          </section>
+        ` : ""}
 
-      ${infoHTML ? `
-        <section class="section">
-          <h2 class="section-title">INFORMATION</h2>
-          <div class="info-list">${infoHTML}</div>
-        </section>
-      ` : ""}
+        ${item.description ? `
+          <section class="section">
+            <h2 class="section-title">ABOUT</h2>
+            <div class="description">${escapeHTML(item.description)}</div>
+          </section>
+        ` : ""}
 
-      ${item.description ? `
-        <section class="section">
-          <h2 class="section-title">ABOUT</h2>
-          <div class="description">${escapeHTML(item.description)}</div>
-        </section>
-      ` : ""}
-
-      ${linksHTML ? `
-        <section class="section">
-          <h2 class="section-title">LINKS</h2>
-          <div class="links">${linksHTML}</div>
-        </section>
-      ` : ""}
-
+        ${linksHTML ? `
+          <section class="section">
+            <h2 class="section-title">LINKS</h2>
+            <div class="links">${linksHTML}</div>
+          </section>
+        ` : ""}
+      </div>
     </div>
   `;
 }

@@ -168,6 +168,7 @@ section {
 }
 
 .item {
+    display: block; 
   background: #1a1a1a;
   border: 1px solid #303030;
   transition: .3s;
@@ -183,7 +184,8 @@ section {
   width: 100%;
   aspect-ratio: 16 / 10;
   background: #242424;
-  background-size: cover;
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
   display: flex;
   justify-content: center;
@@ -363,26 +365,9 @@ footer {
   © 2026 MIYOTA BASE. ALL RIGHTS RESERVED.
 </footer>
 
+<script src="items.js"></script>
+
 <script>
-
-// ==================================
-// 作品データ
-// 新しい作品はここに追加していく
-// ==================================
-
-
-const items = [
-
-  {
-    id: "kino-no-tabi",
-    category: "BOOK",
-    title: "キノの旅",
-    description: "時雨沢恵一によるライトノベル。旅人キノと相棒エルメスの旅を描く物語。",
-    date: "2026-12-22",
-    image: "images/kino.jpeg"
-  }
-
-];
 
 // ==================================
 // 表示処理
@@ -409,7 +394,7 @@ function renderItems() {
 
     const searchMatch =
       item.title.toLowerCase().includes(keyword) ||
-      item.description.toLowerCase().includes(keyword) ||
+      item.summary.toLowerCase().includes(keyword) ||
       item.category.toLowerCase().includes(keyword);
 
     return categoryMatch && searchMatch;
@@ -431,16 +416,9 @@ function renderItems() {
 
   filtered.forEach(item => {
 
-    const card = document.createElement("article");
+    const card = document.createElement("a");
     card.className = "item";
-
-    // ★ カードをクリックすると詳細ページへ移動
-    card.style.cursor = "pointer";
-
-    card.addEventListener("click", () => {
-      location.href =
-        `detail.html?id=${encodeURIComponent(item.id)}`;
-    });
+    card.href = `detail.html?id=${encodeURIComponent(item.id)}`;
 
     const image = document.createElement("div");
     image.className = "item-image";
@@ -465,7 +443,7 @@ function renderItems() {
 
     const description = document.createElement("p");
     description.className = "item-description";
-    description.textContent = item.description;
+    description.textContent = item.summary;
 
     const date = document.createElement("div");
     date.className = "item-date";
