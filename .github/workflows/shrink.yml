@@ -17,24 +17,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 大きい画像を縮小
+      - name: 撮影場所の情報を消す（画質はそのまま）
         run: |
-          find images -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -print0 |
+          sudo apt-get update
+          sudo apt-get install -y libimage-exiftool-perl
+          exiftool -overwrite_original -gps:all= -xmp:all= -ext jpg -ext jpeg -ext png images
+
+      - name: 表示用の軽いコピーを作る
+        run: |
+          mkdir -p images/web
+          find images -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -print0 |
           while IFS= read -r -d '' f; do
-            read -r w h <<< "$(identify -format '%w %h' "$f[0]")"
-            if [ "$w" -gt 2000 ] || [ "$h" -gt 2000 ]; then
-              mogrify -auto-orient -resize '2000x2000>' -quality 82 -strip "$f"
-            fi
+            convert "$f[0]" -auto-orient -resize '2000x2000>' -quality 82 -strip "images/web/$(basename "$f").jpg"
           done
 
       - name: 保存して公開し直す
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git diff --quiet && exit 0
+          git add images
+          git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "画像を自動で縮小"
+          git commit -m "表示用の画像を作成"
           git pull --rebase
           git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds"
