@@ -20,7 +20,7 @@ jobs:
       - name: 撮影場所の情報を消す（画質はそのまま）
         run: |
           sudo apt-get update
-          sudo apt-get install -y libimage-exiftool-perl
+          sudo apt-get install -y libimage-exiftool-perl imagemagick
           exiftool -overwrite_original -gps:all= -xmp:all= -ext jpg -ext jpeg -ext png images
 
       - name: 表示用の軽いコピーを作る
