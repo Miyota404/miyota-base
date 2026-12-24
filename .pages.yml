@@ -16,3 +16,16 @@ content:
       - { name: description, label: 一覧の説明, type: string }
       - { name: content, label: 本文, type: text }
       - { name: image, label: 画像, type: image }
+
+  - name: photos
+    label: 写真
+    type: file
+    path: photos.json
+    format: json
+    list: true
+    fields:
+      - { name: src, label: 写真, type: image }
+      - { name: alt, label: 写っているもの（短く）, type: string }
+      - { name: title, label: タイトル, type: string }
+      - { name: date, label: 撮影日, type: date }
+      - { name: description, label: 説明, type: string }
