@@ -1,0 +1,45 @@
+name: 画像を縮小
+
+on:
+  push:
+    paths: ["images/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: shrink-images
+
+jobs:
+  shrink:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 撮影場所の情報を消す（画質はそのまま）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libimage-exiftool-perl imagemagick
+          exiftool -overwrite_original -gps:all= -xmp:all= -ext jpg -ext jpeg -ext png images
+
+      - name: 表示用の軽いコピーを作る
+        run: |
+          mkdir -p images/web
+          find images -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -print0 |
+          while IFS= read -r -d '' f; do
+            convert "$f[0]" -auto-orient -resize '2000x2000>' -quality 82 -strip "images/web/$(basename "$f").jpg"
+          done
+
+      - name: 保存して公開し直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add images
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "表示用の画像を作成"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"
