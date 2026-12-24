@@ -365,9 +365,9 @@ footer {
   © 2026 MIYOTA BASE. ALL RIGHTS RESERVED.
 </footer>
 
-<script src="items.js"></script>
-
 <script>
+
+fetch("items.json").then(res => res.json()).then(items => {
 
 // ==================================
 // 表示処理
@@ -495,6 +495,7 @@ sort.addEventListener("change", renderItems);
 
 // 初期表示
 renderItems();
+});
 
 </script>
 

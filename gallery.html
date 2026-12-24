@@ -203,36 +203,35 @@
 
   <script src="photos.js"></script>
 
-  <script>
-  const gallery = document.querySelector(".gallery");
+ <script>
+  fetch("photos.json").then(res => res.json()).then(photos => {
+      const gallery = document.querySelector(".gallery");
 
-  // ① 先に写真を並べる
-  photos.forEach(function(photo) {
-      const img = document.createElement("img");
-      img.src = photo.src;
-      img.alt = photo.alt;
-      img.dataset.title = photo.title;
-      img.dataset.date = photo.date;
-      img.dataset.description = photo.description;
-      gallery.appendChild(img);
-  });
+      // 新しい日付の順に並べる
+      photos.sort((a, b) => b.date.localeCompare(a.date));
 
-  // ② そのあとで、クリックしたら拡大するように設定する
-  const images = document.querySelectorAll(".gallery img");
-
-  images.forEach(function(image) {
-      image.onclick = function() {
-          document.getElementById("largeImage").src = this.src;
-          document.getElementById("photoTitle").textContent = this.dataset.title;
-          document.getElementById("photoDate").textContent = this.dataset.date;
-          document.getElementById("photoDescription").textContent = this.dataset.description;
-          document.getElementById("viewer").style.display = "flex";
-      };
+      photos.forEach(function(photo) {
+          const img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = photo.alt || photo.title;
+          img.onclick = function() {
+              document.getElementById("largeImage").src = img.src;
+              document.getElementById("photoTitle").textContent = photo.title;
+              document.getElementById("photoDate").textContent = photo.date.replaceAll("-", ".");
+              document.getElementById("photoDescription").textContent = photo.description || "";
+              document.getElementById("viewer").style.display = "flex";
+          };
+          gallery.appendChild(img);
+      });
   });
 
   function closeImage() {
       document.getElementById("viewer").style.display = "none";
   }
+
+  document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeImage();
+  });
   </script>
 
 </body>

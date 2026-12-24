@@ -206,9 +206,10 @@ footer {
   © MIYOTA BASE.
 </footer>
 
-<script src="items.js"></script>
 
 <script>
+
+fetch("items.json").then(res => res.json()).then(items => {
 
 // ========================================
 // 詳細ページの表示処理
@@ -310,6 +311,8 @@ function escapeHTML(value) {
     "'": "&#39;"
   })[char]);
 }
+
+});
 </script>
 
 </body>
