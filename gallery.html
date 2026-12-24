@@ -192,6 +192,7 @@
             <h2 id="photoTitle"></h2>
             <p id="photoDate"></p>
             <p id="photoDescription"></p>
+            <a id="download" download style="color:#ccc; font-size:12px;">↓ 元の画質でダウンロード</a>
         </div>
 
         </div>
@@ -200,8 +201,6 @@
   <footer>
     © 2026 MIYOTA BASE.
   </footer>
-
-  <script src="photos.js"></script>
 
  <script>
   fetch("photos.json").then(res => res.json()).then(photos => {
@@ -212,9 +211,11 @@
 
       photos.forEach(function(photo) {
           const img = document.createElement("img");
-          img.src = photo.src;
+          img.src = "images/web/" + photo.src.split("/").pop() + ".jpg";
+          img.onerror = () => { img.onerror = null; img.src = photo.src; }; 
           img.alt = photo.alt || photo.title;
           img.onclick = function() {
+              document.getElementById("download").href = photo.src;
               document.getElementById("largeImage").src = img.src;
               document.getElementById("photoTitle").textContent = photo.title;
               document.getElementById("photoDate").textContent = photo.date.replaceAll("-", ".");
